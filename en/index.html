@@ -275,13 +275,17 @@
     width:9px; height:1px; background:var(--amber);
     box-shadow:0 0 8px 1px rgba(var(--amber-rgb),0.6);
   }
-  .hero h1{
-    font-family:var(--serif); font-weight:700; letter-spacing:-0.02em;
-    font-size:clamp(36px,6.4vw,60px); line-height:1.1; margin-bottom:20px;
+  /* 텍스트 h1 대신 가로형 로고타입 이미지를 메인 헤드라인으로 사용 —
+     의미상 제목 역할은 h1이 그대로 맡고(스크린리더는 alt로 읽음),
+     시각적으로는 제작한 로고가 브랜드를 바로 각인시키도록 함 */
+  .hero-logo-h1{ margin-bottom:8px; line-height:0; }
+  .hero-logo{ display:block; width:100%; max-width:420px; height:auto; }
+  @media(max-width:560px){ .hero-logo{ max-width:280px; } }
+  .hero-tagline{
+    font-family:var(--serif); font-weight:700; letter-spacing:-0.01em;
+    font-size:clamp(18px,2.6vw,22px); color:var(--amber); margin-bottom:20px;
   }
-  /* 계속 반짝이는 그라디언트 애니메이션 대신 정적인 단색으로 — 화려함보다
-     확신 있고 차분한 인상 (Stripe/Apple 히어로는 헤드라인을 움직이지 않음) */
-  .hero h1 .amber{ color:var(--amber); }
+  @media(max-width:560px){ .hero-tagline{ font-size:16px; margin-bottom:16px; } }
   .hero p.lede{ color:var(--paper-dim); font-size:16px; max-width:600px; margin-bottom:28px; }
   .hero-links{ display:flex; gap:14px; flex-wrap:wrap; }
   .hero-links a{
@@ -617,9 +621,29 @@
   /* 라이트 모드에서는 배지를 옅게 채워서 카드 위에서 더 또렷하게 보이도록 */
   html[data-theme="light"] .badge.play{ background:rgba(var(--teal-rgb),0.1); }
   html[data-theme="light"] .badge.steam{ background:rgba(var(--rose-rgb),0.1); }
-  .game-links{margin-top:14px; display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12px;}
-  .game-links a{color:var(--amber); border-bottom:1px solid transparent; transition:border-color .2s, opacity .2s;}
-  .game-links a:hover{border-color:var(--amber);}
+  .game-links{margin-top:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px;}
+  /* 스토어 링크를 "글자+밑줄" 대신 또렷한 버튼으로 — 구매/설치로 이어지는
+     핵심 동작이니만큼 QR·공유 같은 보조 동작과 시각적으로 구분되게 함 */
+  .game-links a{
+    display:inline-flex; align-items:center; gap:5px; font-weight:700;
+    color:var(--amber); border:1px solid rgba(var(--amber-rgb),0.45); border-radius:999px;
+    padding:7px 16px; transition:background .2s var(--ease), color .2s var(--ease), border-color .2s, transform .15s, box-shadow .2s var(--ease);
+  }
+  .game-links a:hover{
+    background:var(--amber); color:var(--ink); border-color:var(--amber); transform:translateY(-1px);
+    box-shadow:0 10px 20px -10px rgba(var(--amber-rgb),0.55);
+  }
+  .game-links a:active{ transform:scale(.97); }
+  .game-links a[href*="play.google.com"]{ color:var(--teal); border-color:rgba(var(--teal-rgb),0.45); }
+  .game-links a[href*="play.google.com"]:hover{
+    background:var(--teal); color:var(--ink); border-color:var(--teal);
+    box-shadow:0 10px 20px -10px rgba(var(--teal-rgb),0.55);
+  }
+  .game-links a[href*="store.steampowered.com"]{ color:var(--rose); border-color:rgba(var(--rose-rgb),0.45); }
+  .game-links a[href*="store.steampowered.com"]:hover{
+    background:var(--rose); color:var(--ink); border-color:var(--rose);
+    box-shadow:0 10px 20px -10px rgba(var(--rose-rgb),0.55);
+  }
   .game-share{
     background:none; border:none; padding:0; margin:0; font:inherit;
     color:var(--paper-dim); cursor:pointer;
@@ -829,74 +853,6 @@
   }
   @media (prefers-reduced-motion: reduce){ .scroll-progress{ transition:none; } }
 
-  /* ---------- FAVORITE SONG (NEON) ---------- */
-  .song-card{
-    position:relative; display:flex; align-items:center; gap:32px; flex-wrap:wrap;
-    padding:34px 36px; border-radius:var(--r-lg); background:var(--ink-2);
-    border:1px solid var(--line-strong); box-shadow:var(--shadow-card); overflow:hidden;
-    isolation:isolate;
-  }
-  .song-card + .song-card{ margin-top:20px; }
-  .song-title{
-    flex:0 0 100%; font-family:var(--serif); font-weight:700; font-size:17px;
-    color:var(--paper); letter-spacing:-0.01em; margin-bottom:2px;
-  }
-  .song-title .song-title-ver{ font-family:var(--mono); font-weight:400; font-size:12px; color:var(--paper-dim); margin-left:8px; }
-  .song-card::before{
-    content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; padding:1.5px;
-    background:linear-gradient(115deg, #ff2fd0, #33e0ff, #a259ff, #ff2fd0);
-    background-size:300% 300%;
-    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite:xor; mask-composite:exclude;
-    animation:songBorderShift 6s linear infinite;
-  }
-  .song-card::after{
-    content:''; position:absolute; inset:0; z-index:-2; border-radius:inherit; pointer-events:none;
-    background:radial-gradient(circle at 18% 25%, rgba(255,47,208,0.22), transparent 55%),
-               radial-gradient(circle at 85% 78%, rgba(51,224,255,0.2), transparent 55%);
-    filter:blur(8px);
-  }
-  @keyframes songBorderShift{ 0%{background-position:0% 50%;} 100%{background-position:300% 50%;} }
-  .song-player-col{ position:relative; display:flex; align-items:center; flex:1 1 280px; min-width:220px; }
-  .song-ring{
-    position:absolute; left:-8px; right:-8px; top:-8px; bottom:-8px; border-radius:14px;
-    box-shadow:0 0 18px 2px rgba(255,47,208,0.35), 0 0 34px 6px rgba(51,224,255,0.22);
-    animation:songPulse 2.6s ease-in-out infinite; pointer-events:none;
-  }
-  @keyframes songPulse{ 0%,100%{opacity:.5; transform:scale(1);} 50%{opacity:1; transform:scale(1.02);} }
-  .song-audio{ position:relative; width:100%; height:44px; border-radius:999px; }
-  .song-credit{
-    flex:0 0 auto; display:flex; flex-direction:column; gap:5px; padding-left:28px;
-    border-left:1px solid var(--line-strong);
-  }
-  @media(max-width:640px){
-    .song-credit{ border-left:none; padding-left:0; border-top:1px solid var(--line-strong); padding-top:14px; width:100%; }
-  }
-  .song-credit-line{ font-family:var(--mono); font-size:13px; color:var(--paper-dim); letter-spacing:.01em; }
-  .song-credit-handle{ color:#ff2fd0; text-shadow:0 0 10px rgba(255,47,208,0.5); font-weight:700; }
-  html[data-theme="light"] .song-credit-handle{ color:#c400a0; text-shadow:0 0 8px rgba(196,0,160,0.3); }
-  /* 실제로 그 카드의 오디오가 재생 중일 때만 나타나는 이퀄라이저 표시 —
-     가짜 애니메이션이 아니라 audio 요소의 play/pause 이벤트에 그대로 연동됨 */
-  .song-eq-row{
-    display:flex; align-items:center; gap:8px; margin-top:6px;
-    opacity:0; transform:translateY(-2px);
-    transition:opacity .3s var(--ease), transform .3s var(--ease);
-  }
-  .song-card.playing .song-eq-row{ opacity:1; transform:translateY(0); }
-  .song-eq{ display:flex; align-items:flex-end; gap:3px; height:14px; }
-  .song-eq span{
-    width:3px; border-radius:2px; height:30%;
-    background:linear-gradient(180deg, #33e0ff, #ff2fd0);
-    animation:eqBounce 1s ease-in-out infinite;
-  }
-  .song-eq span:nth-child(1){ animation-delay:0s; }
-  .song-eq span:nth-child(2){ animation-delay:.15s; }
-  .song-eq span:nth-child(3){ animation-delay:.3s; }
-  .song-eq span:nth-child(4){ animation-delay:.45s; }
-  @keyframes eqBounce{ 0%,100%{ height:30%; } 50%{ height:100%; } }
-  .song-eq-text{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--paper-dim); }
-  @media (prefers-reduced-motion: reduce){ .song-card::before, .song-ring{ animation:none; } .song-eq span{ animation:none; height:60%; } }
-
   /* ---------- AI CHAT (rule-based FAQ bot) ---------- */
   .chat-card{
     background:var(--ink-2); border:1px solid rgba(var(--amber-rgb),0.22); border-radius:var(--r-lg);
@@ -1008,7 +964,6 @@
   <button data-target="games" type="button" aria-label="Go to games"><span class="dot-label">Games</span></button>
   <button data-target="pipeline" type="button" aria-label="Go to dev process"><span class="dot-label">Process</span></button>
   <button data-target="timeline" type="button" aria-label="Go to timeline"><span class="dot-label">Timeline</span></button>
-  <button data-target="song" type="button" aria-label="Go to favorite song"><span class="dot-label">Song</span></button>
   <button data-target="aichat" type="button" aria-label="Go to AI chat"><span class="dot-label">AI Chat</span></button>
   <button data-target="feedback" type="button" aria-label="Go to feedback"><span class="dot-label">Feedback</span></button>
 </nav>
@@ -1020,7 +975,8 @@
     <div class="orb orb3"></div>
     <div class="hero-spotlight" aria-hidden="true"></div>
     <span class="tag">SOODAL GAMES · SOLO INDIE STUDIO</span>
-    <h1>Soodal Games — Choi Hanmin's<br><span class="amber">Solo Indie Game Studio</span></h1>
+    <h1 class="hero-logo-h1"><img class="hero-logo" src="/images/logo-wordmark.png" alt="Soodal Games" width="2121" height="656"></h1>
+    <p class="hero-tagline">Choi Hanmin's Solo Indie Game Studio</p>
     <p class="lede">No engine license, no team — just one laptop and whatever nights I can spare, from concept to launch, entirely on my own. Everything it takes to ship a game on Google Play and Steam is laid out below.</p>
     <div class="hero-links">
       <a class="primary" href="#games">🎮 Released Games →</a>
@@ -1338,52 +1294,6 @@
     <circle cx="150" cy="8" r="3" style="fill:var(--amber)"/>
   </svg></div>
 
-  <!-- FAVORITE SONG -->
-  <section id="song" class="reveal">
-    <div class="sec-head"><span class="tag">SONG</span><h2>Choi Hanmin's Favorite Song</h2></div>
-    <p class="sec-sub">The song on repeat when development wears me out, stacking commits at dawn.</p>
-    <div class="song-card">
-      <p class="song-title">야르송 <span class="song-title-ver">(최한민 ver.)</span></p>
-      <div class="song-player-col">
-        <div class="song-ring" aria-hidden="true"></div>
-        <audio class="song-audio" controls preload="none" src="/audio/favorite-song.mp3">
-          Your browser does not support audio playback. <a href="/audio/favorite-song.mp3">Download the file</a>
-        </audio>
-      </div>
-      <div class="song-credit">
-        <p class="song-credit-line">원곡: 알라미 Alarmy</p>
-        <p class="song-credit-line">IG: <span class="song-credit-handle">@alarmy_official_kr</span></p>
-        <p class="song-eq-row" aria-hidden="true">
-          <span class="song-eq"><span></span><span></span><span></span><span></span></span>
-          <span class="song-eq-text">NOW PLAYING</span>
-        </p>
-      </div>
-    </div>
-
-    <div class="song-card">
-      <p class="song-title">한민이가 왔다잖아 <span class="song-title-ver">(최한민 ver.)</span></p>
-      <div class="song-player-col">
-        <div class="song-ring" aria-hidden="true"></div>
-        <audio class="song-audio" controls preload="none" src="/audio/favorite-song-2.mp3">
-          Your browser does not support audio playback. <a href="/audio/favorite-song-2.mp3">Download the file</a>
-        </audio>
-      </div>
-      <div class="song-credit">
-        <p class="song-credit-line">원곡: 알라미 Alarmy</p>
-        <p class="song-credit-line">IG: <span class="song-credit-handle">@alarmy_official_kr</span></p>
-        <p class="song-eq-row" aria-hidden="true">
-          <span class="song-eq"><span></span><span></span><span></span><span></span></span>
-          <span class="song-eq-text">NOW PLAYING</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"><svg viewBox="0 0 300 16" preserveAspectRatio="none" style="width:100%;height:16px;display:block;">
-    <path d="M0,8 Q75,0 150,8 T300,8" fill="none" style="stroke:var(--line)" stroke-width="1"/>
-    <circle cx="150" cy="8" r="3" style="fill:var(--amber)"/>
-  </svg></div>
-
   <!-- AI CHAT (rule-based FAQ bot) -->
   <section id="aichat" class="reveal">
     <div class="sec-head"><span class="tag">CHAT</span><h2>Chat with AI Soodal</h2></div>
@@ -1403,7 +1313,7 @@
         <button type="button" data-q="What games have you made?">What games have you made?</button>
         <button type="button" data-q="Did you build this alone?">Did you build this alone?</button>
         <button type="button" data-q="How can I contact you?">How can I contact you?</button>
-        <button type="button" data-q="Do you have a favorite song?">Do you have a favorite song?</button>
+        <button type="button" data-q="Where can I get the games?">Where can I get the games?</button>
         <button type="button" data-q="Are you a real AI?">Are you a real AI?</button>
       </div>
       <form id="chatForm" class="chat-form">
@@ -1425,7 +1335,7 @@
     <form id="feedbackForm" class="feedback-form">
       <input type="text" name="name" placeholder="Name (optional)" autocomplete="name">
       <input type="email" name="email" placeholder="Email for a reply (optional)" autocomplete="email">
-      <textarea name="message" required placeholder="e.g. Audio in the Song section acts up on mobile Safari / an idea for a new game, etc." rows="4"></textarea>
+      <textarea name="message" required placeholder="e.g. A button doesn't work on mobile Safari / an idea for a new game, etc." rows="4"></textarea>
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" id="feedbackSubmitBtn">Send</button>
       <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
@@ -1459,7 +1369,7 @@
         <span class="copy-feedback" id="emailCopyFeedback">Copied ✓</span>
       </span>
     </div>
-    <div class="copyright">© 2026 Choi Hanmin · Soodal Games — made with my own blood, sweat, and tears. <span id="visitCount" class="visit-count"></span></div>
+    <div class="copyright">© 2026 Choi Hanmin · Soodal Games <span id="visitCount" class="visit-count"></span></div>
     <p class="biz-info">Soodal Games · Represented by Choi Hanmin · Business Registration No. 256-28-01950</p>
     <p id="lastUpdated" class="last-updated"></p>
     <p class="kbd-hint">⌨ Shortcuts — <kbd>T</kbd> theme · <kbd>G</kbd> games · <kbd>R</kbd> random game · <kbd>Home</kbd> top · <kbd>?</kbd> help</p>
@@ -1523,47 +1433,6 @@
     el.dataset.count = String(days);
   })();
 
-  /* ---- SONG AUDIO SAFETY NET ----
-     버그 제보: 모바일에서 노래 섹션의 오디오가 사용자가 재생 버튼을 누르지
-     않았는데도 자동으로 재생되고, 탭/창을 닫아도 노래가 끝날 때까지 계속
-     재생된다는 신고가 있었음. .song-audio는 controls + preload="none"만
-     쓰고 autoplay 속성도, JS에서 .play()를 호출하는 코드도 전혀 없어서
-     표준을 따르는 브라우저에서는 자동재생될 수 없지만, 일부 인앱 브라우저
-     (카카오톡/인스타그램 등)가 화면에 들어오는 미디어를 자체적으로 재생시키는
-     경우가 있어 근본 원인과 무관하게 확실히 막히도록 방어 코드를 추가함:
-     1) 스크립트 실행 직후 혹시 이미 재생 중이면 즉시 정지(로드 시점에 정상
-        재생 중일 수 없으므로 안전)
-     2) 탭이 백그라운드로 가거나 페이지를 벗어나면(pagehide/visibilitychange)
-        무조건 정지 — 사용자가 창을 닫아도 재생이 이어지는 문제를 해결 */
-  (function(){
-    const songAudios = document.querySelectorAll('.song-audio');
-    if (!songAudios.length) return;
-    function pauseAllSongs(){
-      songAudios.forEach(a => { if (!a.paused) a.pause(); });
-    }
-    pauseAllSongs();
-    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseAllSongs(); });
-    window.addEventListener('pagehide', pauseAllSongs);
-  })();
-
-  /* ---- SONG EQ + 한 번에 한 곡만 재생 ----
-     이퀄라이저 표시는 연출용 가짜 애니메이션이 아니라 실제 audio 요소의
-     play/pause/ended 이벤트에 그대로 연동됨. 겸사겸사 한 곡을 재생하면
-     다른 곡은 자동으로 멈추도록 해서 두 노래가 동시에 겹쳐 나오는 걸 방지함. */
-  (function(){
-    const cards = Array.from(document.querySelectorAll('.song-card'));
-    if (!cards.length) return;
-    const audios = cards.map(c => c.querySelector('.song-audio')).filter(Boolean);
-    audios.forEach(audio => {
-      const card = audio.closest('.song-card');
-      audio.addEventListener('play', () => {
-        audios.forEach(other => { if (other !== audio && !other.paused) other.pause(); });
-        card?.classList.add('playing');
-      });
-      audio.addEventListener('pause', () => card?.classList.remove('playing'));
-      audio.addEventListener('ended', () => card?.classList.remove('playing'));
-    });
-  })();
 
   /* ---- THEME TOGGLE (light/dark) ---- */
   (function(){
@@ -2134,7 +2003,7 @@
     if(!chatForm || !chatLog) return;
 
     const FAQ = [
-      { kw:['hi','hello','hey','yo'], a:'Hi there! You can ask about the games, how they\'re made, contact info, or the favorite-song section. Feel free to tap a button below too.' },
+      { kw:['hi','hello','hey','yo'], a:'Hi there! You can ask about the games, how they\'re made, how to download them, or contact info. Feel free to tap a button below too.' },
       { kw:['real ai','are you ai','who are you','artificial intelligence','chatgpt','gpt','a real ai'], a:'I\'m not a real AI — I\'m a very simple rule-based chatbot that matches your question against a set of preset keywords 😄 Free, and it runs entirely in this browser with no server.' },
       { kw:['who is choi hanmin','who made this','about you','tell me about yourself','introduce yourself'], a:'Choi Hanmin runs Soodal Games as a solo indie developer. Design, development, art, sound, QA, and marketing — all handled by one person.' },
       { kw:['how many games','number of games','game count'], a:'7 games released so far — mostly on Google Play, and Mini Court is also on Steam.' },
@@ -2152,7 +2021,7 @@
       { kw:['language','engine','tech stack','how do you make','what stack'], a:'Each game is a single HTML/CSS/JS-based PWA, packaged as a TWA for Google Play. The Steam version is packaged with Electron.' },
       { kw:['contact','email','reach you'], a:'You can reach out by email: rokafhanmin@gmail.com (click the email in the footer to copy it too).' },
       { kw:['github','source','code'], a:'The GitHub profile is at github.com/ChoeHanMin.' },
-      { kw:['favorite song','song','music','alarmy'], a:'Yep! You can listen in the "Favorite Song" section above. The original track is by Alarmy.' },
+      { kw:['where','download','get the game','buy','install'], a:'You can jump straight to each game\'s Google Play / Steam link in the "Released Games" section above — or scan the QR code to install it on your phone 📲' },
       { kw:['personal site','personal website','choihanmin'], a:'The personal site is choihanmin.com. This site (Soodal Games) is just for the game-dev side of things.' },
       { kw:['thanks','thank you','thx'], a:'You\'re welcome! Feel free to ask anything else 🦦' },
     ];
