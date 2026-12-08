@@ -207,7 +207,7 @@
   }
   @media(max-width:560px){ .topbar-inner{padding:14px 20px;} }
   .brand{display:flex; align-items:center; gap:10px; font-family:var(--serif); font-weight:700; font-size:18px;}
-  .brand-ic{ width:28px; height:28px; border-radius:50%; object-fit:cover; flex-shrink:0; border:1.5px solid var(--amber); }
+  .brand-ic{ width:28px; height:28px; border-radius:50%; object-fit:cover; flex-shrink:0; }
   .topbar-right{ display:flex; align-items:center; gap:10px; }
   .backlink{
     font-family:var(--mono); font-size:12.5px; color:var(--paper-dim);
@@ -303,9 +303,11 @@
   /* ---------- MASCOT SIGNATURE ---------- */
   .hero-signature{ display:flex; align-items:center; gap:22px; margin-top:38px; flex-wrap:wrap; }
   .mascot-wrap{ position:relative; flex-shrink:0; }
+  /* 로고 자체에 금색 링이 이미 들어가 있어서(배지 디자인), 여기에 CSS 테두리를
+     덧대면 링이 두 겹으로 겹쳐 보였음 — 그래서 border는 빼고 은은한 그림자만 유지 */
   .mascot{
     display:block; width:148px; height:148px; border-radius:50%; object-fit:cover;
-    border:4px solid var(--amber); cursor:pointer;
+    cursor:pointer;
     box-shadow:0 12px 30px -10px rgba(var(--amber-rgb),0.55);
     transition:transform .25s var(--ease), box-shadow .25s var(--ease);
   }
@@ -320,7 +322,7 @@
   }
   .hero-signature-text.flash{ color:var(--amber); }
   @media(max-width:560px){
-    .mascot{ width:110px; height:110px; border-width:3px; }
+    .mascot{ width:110px; height:110px; }
     .hero-signature-text{ font-size:11px; }
   }
 
