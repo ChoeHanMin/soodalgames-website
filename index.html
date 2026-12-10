@@ -836,7 +836,27 @@
   /* ---------- FOOTER ---------- */
   footer{ padding:64px 0 48px; border-top:1px solid var(--line); text-align:center; }
   footer .footer-title{ font-family:var(--serif); font-size:18px; margin-bottom:16px; }
+  footer .footer-title.footer-title-sub{ font-size:15px; margin-top:28px; }
   .links-icons{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; align-items:center; }
+  /* 게임 전부 보고 싶다면 — Steam / Google Play 플랫폼 링크, 게임 카드의
+     스토어 CTA와 같은 색 규칙(Play=틸, Steam=로즈)을 그대로 따름 */
+  .footer-platform-links{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+  .footer-platform-link{
+    display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:12.5px; font-weight:700;
+    padding:9px 20px; border-radius:999px; border:1px solid var(--line-strong);
+    transition:background .2s var(--ease), color .2s var(--ease), border-color .2s, transform .15s, box-shadow .2s var(--ease);
+  }
+  .footer-platform-link:active{ transform:scale(.97); }
+  .footer-platform-link.steam{ color:var(--rose); border-color:rgba(var(--rose-rgb),0.45); }
+  .footer-platform-link.steam:hover{
+    background:var(--rose); color:var(--ink); border-color:var(--rose); transform:translateY(-1px);
+    box-shadow:0 10px 20px -10px rgba(var(--rose-rgb),0.55);
+  }
+  .footer-platform-link.play{ color:var(--teal); border-color:rgba(var(--teal-rgb),0.45); }
+  .footer-platform-link.play:hover{
+    background:var(--teal); color:var(--ink); border-color:var(--teal); transform:translateY(-1px);
+    box-shadow:0 10px 20px -10px rgba(var(--teal-rgb),0.55);
+  }
   .link-icon{
     position:relative; display:flex; align-items:center; justify-content:center;
     width:42px; height:42px; border-radius:50%; border:1px solid var(--line-strong);
@@ -1491,6 +1511,11 @@
         </a>
         <span class="copy-feedback" id="emailCopyFeedback">복사됨 ✓</span>
       </span>
+    </div>
+    <div class="footer-title footer-title-sub">게임 전부 보고 싶다면</div>
+    <div class="footer-platform-links">
+      <a class="footer-platform-link steam" href="https://steamcommunity.com/groups/soodalgames" target="_blank" rel="noopener">Steam</a>
+      <a class="footer-platform-link play" href="https://play.google.com/store/apps/dev?id=6617666359119490406" target="_blank" rel="noopener">Google Play</a>
     </div>
     <div class="copyright">© 2026 Choi Hanmin · Soodal Games <span id="visitCount" class="visit-count"></span></div>
     <p class="biz-info">수달게임즈(Soodal Games) · 대표 최한민 · 사업자등록번호 256-28-01950</p>
