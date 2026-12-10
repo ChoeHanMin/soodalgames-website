@@ -136,6 +136,10 @@
     --shadow-card: 0 1px 0 rgba(255,255,255,0.05) inset, 0 26px 60px -28px rgba(0,0,0,0.68);
     --shadow-hover: 0 1px 0 rgba(255,255,255,0.06) inset, 0 38px 76px -24px rgba(0,0,0,0.72), 0 0 0 1px rgba(var(--amber-rgb),0.16);
     --shadow-lift: 0 26px 60px -18px rgba(0,0,0,0.6), 0 0 0 1px rgba(var(--amber-rgb),0.22);
+    /* 히어로는 테마와 무관하게 항상 검정으로 고정하는데, 그 아래로 자연스럽게
+       이어질 "진짜 현재 테마 배경색"을 --ink와는 별개 이름으로 들고 있어야 함
+       (히어로 안에서 --ink 자체를 검정으로 덮어쓰기 때문) */
+    --page-bg:#0A0A0D;
   }
   /* 스크롤바·폼 컨트롤 같은 브라우저 기본 UI도 테마에 맞춰지도록 */
   :root{ color-scheme:dark; }
@@ -161,6 +165,7 @@
     --shadow-card: 0 1px 0 rgba(255,255,255,0.85) inset, 0 26px 60px -30px rgba(80,50,20,0.22);
     --shadow-hover: 0 1px 0 rgba(255,255,255,0.9) inset, 0 38px 76px -26px rgba(80,50,20,0.26), 0 0 0 1px rgba(var(--amber-rgb),0.18);
     --shadow-lift: 0 26px 60px -20px rgba(120,60,10,0.25), 0 0 0 1px rgba(var(--amber-rgb),0.3);
+    --page-bg:#FFF8EF;
   }
   html[data-theme="light"] .orb{ opacity:.5; }
   /* 은은한 투톤 배경 — 다색 컨페티 대신 절제된 대각선 워시로, 차분하고 고급스러운 인상을 유지 */
@@ -251,7 +256,23 @@
   .nav-dots button:hover .dot-label{ opacity:1; }
 
   /* ---------- HERO ---------- */
-  .hero{ padding:112px 0 64px; position:relative; overflow:hidden; isolation:isolate; }
+  /* 로고가 검정 배경을 기준으로 만들어져 있어서, 테마(라이트/다크)와 무관하게
+     히어로만 항상 어둡게 고정 — 안의 모든 색 토큰을 다크 모드 값으로 덮어써서
+     라이트 모드에서도 글자/포인트색이 또렷하게 보이도록 함. 배경은 위쪽은
+     순수 검정, 아래쪽으로 갈수록 실제 현재 테마의 배경색(--page-bg)으로
+     자연스럽게 녹아들어서 다음 섹션과 이어짐(다크 모드에선 둘 다 검정이라
+     사실상 눈에 띄는 경계 없이 매끈하게 이어짐) */
+  .hero{
+    --ink:#0A0A0D; --ink-rgb:10,10,13;
+    --paper:#EEEBE3; --paper-dim:#9A968D;
+    --amber:#C6A253; --amber-soft:#E3C77E; --amber-rgb:198,162,83;
+    --teal:#6FA090; --teal-rgb:111,160,144;
+    --rose:#BC8370; --rose-rgb:188,131,112;
+    --line: rgba(238,235,227,0.09); --line-strong: rgba(238,235,227,0.16);
+    padding:112px 0 64px; position:relative; overflow:hidden; isolation:isolate;
+    background:linear-gradient(to bottom, var(--ink) 0%, var(--ink) 72%, var(--page-bg) 100%);
+  }
+  html[data-theme="light"] .hero .orb{ opacity:.4; }
   @media(max-width:700px){ .hero{padding:76px 0 48px;} }
   .orb{ position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:-2; opacity:.4; }
   .orb1{ width:340px; height:340px; top:-140px; right:-80px; background:radial-gradient(circle, rgba(var(--amber-rgb),0.55), transparent 70%); animation:orbFloat 16s ease-in-out infinite; }
@@ -281,6 +302,11 @@
   .hero-logo-h1{ margin-bottom:8px; line-height:0; }
   .hero-logo{ display:block; width:100%; max-width:420px; height:auto; }
   @media(max-width:560px){ .hero-logo{ max-width:280px; } }
+  .hero-slogan{
+    font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:0.18em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:16px;
+  }
+  @media(max-width:560px){ .hero-slogan{ font-size:11.5px; margin-bottom:12px; } }
   .hero-tagline{
     font-family:var(--serif); font-weight:700; letter-spacing:-0.01em;
     font-size:clamp(18px,2.6vw,22px); color:var(--amber); margin-bottom:20px;
@@ -449,10 +475,10 @@
   }
   .story-sign{ position:relative; font-family:var(--mono); font-size:12.5px; color:var(--paper-dim); text-align:right; max-width:660px; }
   .story-photo{
-    position:relative; display:block; width:220px; height:auto; border-radius:var(--r-md);
-    box-shadow:var(--shadow-card); border:1px solid var(--line-strong); margin:0 0 26px; object-fit:cover;
+    position:relative; display:block; width:340px; height:auto; border-radius:var(--r-md);
+    box-shadow:var(--shadow-lift); border:1px solid var(--line-strong); margin:0 0 26px; object-fit:cover;
   }
-  @media(max-width:560px){ .story-photo{ width:170px; } }
+  @media(max-width:560px){ .story-photo{ width:100%; max-width:280px; } }
 
   /* ---------- GAME FILTER ---------- */
   .game-filters{ display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
@@ -976,12 +1002,13 @@
     <div class="hero-spotlight" aria-hidden="true"></div>
     <span class="tag">SOODAL GAMES · SOLO INDIE STUDIO</span>
     <h1 class="hero-logo-h1"><img class="hero-logo" src="/images/logo-wordmark.png" alt="Soodal Games" width="2121" height="656"></h1>
+    <p class="hero-slogan">Dive In, Game On</p>
     <p class="hero-tagline">Choi Hanmin's Solo Indie Game Studio</p>
     <p class="lede">No engine license, no team — just one laptop and whatever nights I can spare, from concept to launch, entirely on my own. Everything it takes to ship a game on Google Play and Steam is laid out below.</p>
     <div class="hero-links">
-      <a class="primary" href="#games">🎮 Released Games →</a>
-      <a href="#pipeline">🛠️ See the Dev Process →</a>
-      <a href="#timeline">💻 Commit Timeline →</a>
+      <a class="primary" href="#games">Released Games →</a>
+      <a href="#pipeline">See the Dev Process →</a>
+      <a href="#timeline">Commit Timeline →</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><b data-count="7">0</b><span>Games Released (Play / Steam)</span></div>
