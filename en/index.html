@@ -275,12 +275,22 @@
     --line: rgba(238,235,227,0.09); --line-strong: rgba(238,235,227,0.16);
     width:100vw; position:relative; left:50%; margin-left:-50vw;
     padding:112px 0 64px; overflow:hidden; isolation:isolate;
-    background:linear-gradient(to bottom, var(--ink) 0%, var(--ink) 72%, var(--page-bg) 100%);
+    background:var(--ink);
+  }
+  /* 배경 전체를 그라디언트로 처리했더니, 라이트 모드에서 마퀴/스크롤 큐처럼
+     글자색이 밝은(크림색) 요소들이 배경이 밝아지는 지점과 겹쳐서 거의
+     안 보였음 — 그래서 페이드는 본문 영역엔 안 닿는 "맨 아래 패딩 안쪽"
+     으로만 좁혀서, 텍스트와는 절대 안 겹치면서도 다음 섹션으로는
+     자연스럽게 이어지도록 함 */
+  .hero::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:56px;
+    background:linear-gradient(to bottom, transparent, var(--page-bg));
+    pointer-events:none; z-index:2;
   }
   .hero-inner{ max-width:1040px; margin:0 auto; padding:0 28px; position:relative; z-index:1; }
   @media(max-width:560px){ .hero-inner{ padding:0 20px; } }
   html[data-theme="light"] .hero .orb{ opacity:.4; }
-  @media(max-width:700px){ .hero{padding:76px 0 48px;} }
+  @media(max-width:700px){ .hero{padding:76px 0 48px;} .hero::after{ height:40px; } }
   .orb{ position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:-2; opacity:.4; }
   .orb1{ width:340px; height:340px; top:-140px; right:-80px; background:radial-gradient(circle, rgba(var(--amber-rgb),0.55), transparent 70%); animation:orbFloat 16s ease-in-out infinite; }
   .orb2{ width:280px; height:280px; bottom:-120px; left:-90px; background:radial-gradient(circle, rgba(var(--teal-rgb),0.4), transparent 70%); animation:orbFloat 20s ease-in-out infinite reverse; }
@@ -1359,8 +1369,8 @@
       <div class="pstep">
         <div class="pstep-rail"><div class="pstep-num">06</div><div class="pstep-line"></div></div>
         <div class="pstep-body">
-          <div class="pstep-title"><span class="pico">📦</span>Packaging — PC / Steam Build</div>
-          <p class="pstep-desc">The finished game is packaged into a Steam-ready build and submitted to the Steam store page. Mini Court shipped as an <b>Electron</b> build; Patch Squad is being prepared with its own dedicated build.</p>
+          <div class="pstep-title"><span class="pico">📦</span>Packaging &amp; Steam Review</div>
+          <p class="pstep-desc">The finished game is packaged into a Steam build and uploaded via <b>SteamPipe</b>, along with the store page assets — capsule art, screenshots, and the like. The store page only goes public as "Coming Soon" once it clears Valve's review. Mini Court shipped as an <b>Electron</b> build; Patch Squad is going through this process with its own dedicated build.</p>
         </div>
       </div>
 
