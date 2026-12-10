@@ -93,10 +93,10 @@
     }},
     { "@type": "ListItem", "position": 8, "item": {
       "@type": "VideoGame", "name": "Patch Squad",
-      "description": "A top-down shooter squad patching a crumbling 'game' world back together. Coming to Steam December 17, 2026.",
+      "description": "A top-down shooter squad patching a crumbling 'game' world back together. Coming to Steam January 13, 2027.",
       "url": "https://www.soodalgames.com/en/#game-patchsquad",
       "image": "https://www.soodalgames.com/images/games/web/patchsquad.jpg",
-      "gamePlatform": ["Windows", "Steam"], "datePublished": "2026-12-17",
+      "gamePlatform": ["Windows", "Steam"], "datePublished": "2027-01-13",
       "publisher": { "@type": "Organization", "name": "Soodal Games" }
     }}
   ]
@@ -262,6 +262,10 @@
      순수 검정, 아래쪽으로 갈수록 실제 현재 테마의 배경색(--page-bg)으로
      자연스럽게 녹아들어서 다음 섹션과 이어짐(다크 모드에선 둘 다 검정이라
      사실상 눈에 띄는 경계 없이 매끈하게 이어짐) */
+  /* 히어로는 .wrap(max-width:1040px) 안에 있어서 넓은 PC 화면에서는 검정
+     배경이 가운데 좁은 기둥에만 칠해지고 양옆은 테마 배경색이 그대로 보여
+     어색했음 — 배경을 뷰포트 전체 폭(100vw)으로 틔워서 화면 끝까지 꽉 채우고,
+     텍스트 콘텐츠만 .hero-inner로 다시 기존 폭(1040px)에 맞춰 가운데 정렬함 */
   .hero{
     --ink:#0A0A0D; --ink-rgb:10,10,13;
     --paper:#EEEBE3; --paper-dim:#9A968D;
@@ -269,9 +273,12 @@
     --teal:#6FA090; --teal-rgb:111,160,144;
     --rose:#BC8370; --rose-rgb:188,131,112;
     --line: rgba(238,235,227,0.09); --line-strong: rgba(238,235,227,0.16);
-    padding:112px 0 64px; position:relative; overflow:hidden; isolation:isolate;
+    width:100vw; position:relative; left:50%; margin-left:-50vw;
+    padding:112px 0 64px; overflow:hidden; isolation:isolate;
     background:linear-gradient(to bottom, var(--ink) 0%, var(--ink) 72%, var(--page-bg) 100%);
   }
+  .hero-inner{ max-width:1040px; margin:0 auto; padding:0 28px; position:relative; z-index:1; }
+  @media(max-width:560px){ .hero-inner{ padding:0 20px; } }
   html[data-theme="light"] .hero .orb{ opacity:.4; }
   @media(max-width:700px){ .hero{padding:76px 0 48px;} }
   .orb{ position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:-2; opacity:.4; }
@@ -323,7 +330,13 @@
     color:var(--ink); border-color:var(--amber); box-shadow:0 12px 26px -12px rgba(var(--amber-rgb),0.55);
   }
   .hero-links a.primary:hover{ filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(var(--amber-rgb),0.65); }
-  .hero-links a:not(.primary):hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-2px); }
+  /* 검정 배경 위에서 테두리만 있는 보조 버튼은 글자색을 지정 안 하면
+     기본 글자색(--paper)에 묻혀서 거의 안 보였음 — 눌러보기 전에도
+     금색으로 또렷하게 보이도록 기본 상태부터 금색을 입힘 */
+  .hero-links a:not(.primary){ color:var(--amber); border-color:rgba(var(--amber-rgb),0.4); }
+  .hero-links a:not(.primary):hover{
+    border-color:var(--amber); background:rgba(var(--amber-rgb),0.1); transform:translateY(-2px);
+  }
   .hero-links a:active{ transform:scale(.97); }
   .hero-stats{ display:flex; gap:36px; margin-top:40px; flex-wrap:wrap; }
   .hero-stats .stat b{
@@ -1000,6 +1013,7 @@
     <div class="orb orb2"></div>
     <div class="orb orb3"></div>
     <div class="hero-spotlight" aria-hidden="true"></div>
+    <div class="hero-inner">
     <span class="tag">SOODAL GAMES · SOLO INDIE STUDIO</span>
     <h1 class="hero-logo-h1"><img class="hero-logo" src="/images/logo-wordmark.png" alt="Soodal Games" width="2121" height="656"></h1>
     <p class="hero-slogan">Dive In, Game On</p>
@@ -1046,6 +1060,7 @@
     <div class="scroll-cue" id="scrollCue" aria-hidden="true">
       <span>SCROLL</span>
       <span class="scroll-cue-arrow">↓</span>
+    </div>
     </div>
   </section>
 
@@ -1113,7 +1128,7 @@
       </div>
 
       <div class="game has-shot coming-soon" data-platforms="steam" id="game-patchsquad">
-        <span class="coming-soon-ribbon">🆕 Coming Soon · 12.17</span>
+        <span class="coming-soon-ribbon">🆕 Coming Soon · 01.13</span>
         <div class="game-thumb"><img src="/images/games/web/patchsquad.jpg" loading="lazy" decoding="async" alt="Patch Squad capsule art"></div>
         <div class="game-body">
           <div class="game-top">
@@ -1122,7 +1137,7 @@
           <p class="game-desc">The world you've been playing in is falling apart — right now. Textures are vanishing, buildings are copy-pasted into oblivion, and gravity's gone haywire while the Main Loop — the beating heart of this world — is about to crash under a bug infestation. A debugger, a refactorer, and a profiler drop in with patch guns instead of weapons in this top-down shooter. 5 stages. Hit 0% stability, and it's all CRASH.</p>
           <p class="game-behind">Behind the scenes: the characters were hand-drawn in Pixilart by Choi Hanmin — until he gave up and finished them with ChatGPT instead.</p>
           <div class="badges">
-            <span class="badge steam">Steam · Coming Dec 17, 2026</span>
+            <span class="badge steam">Steam · Coming Jan 13, 2027</span>
             <span class="badge">⏳ Store page pending review</span>
           </div>
           <div class="game-links">
@@ -1235,7 +1250,11 @@
   <section id="pipeline" class="reveal">
     <div class="sec-head"><span class="tag">PROCESS</span><h2>How a Game Gets Made</h2></div>
     <p class="sec-sub">From a one-line idea to a Google Play / Steam release, in 7 steps</p>
-    <div class="pipeline">
+    <div class="game-filters pipeline-filters">
+      <button class="active" type="button" data-platform="play" aria-pressed="true">📱 Google Play Process</button>
+      <button type="button" data-platform="steam" aria-pressed="false">🎮 Steam Process</button>
+    </div>
+    <div class="pipeline" data-platform-view="play">
 
       <div class="pstep">
         <div class="pstep-rail"><div class="pstep-num">01</div><div class="pstep-line"></div></div>
@@ -1280,8 +1299,8 @@
       <div class="pstep">
         <div class="pstep-rail"><div class="pstep-num">06</div><div class="pstep-line"></div></div>
         <div class="pstep-body">
-          <div class="pstep-title"><span class="pico">📦</span>Packaging — PWA → TWA / Electron</div>
-          <p class="pstep-desc">The finished web game is wrapped as a <b>PWA</b>, then packaged as a <b>TWA (Trusted Web Activity)</b> build for Google Play and as an <b>Electron</b> build for Steam. I designed this structure myself so one codebase supports both platforms at once.</p>
+          <div class="pstep-title"><span class="pico">📦</span>Packaging — PWA → TWA</div>
+          <p class="pstep-desc">The finished web game is wrapped as a <b>PWA</b>, then packaged as a <b>TWA (Trusted Web Activity)</b> build for Google Play. I designed this structure myself to fit the mobile storefront.</p>
         </div>
       </div>
 
@@ -1290,6 +1309,66 @@
         <div class="pstep-body">
           <div class="pstep-title"><span class="pico">🚀</span>Launch &amp; Live Updates</div>
           <p class="pstep-desc">Launch isn't the finish line. I keep stacking commits based on bug reports and reviews. You can watch that record in real time in the <a href="#timeline" style="color:var(--amber); border-bottom:1px solid rgba(var(--amber-rgb),0.4);">timeline</a> below.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pipeline" data-platform-view="steam" hidden>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">01</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">💡</span>Concept &amp; Idea Sketch</div>
+          <p class="pstep-desc">PC/Steam players stick around longer, so I start by picking one idea that holds up over a longer session — a heavier combat or exploration loop than mobile casual, boiled down to <b>one core line</b>, then build the world and characters out from there.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">02</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">⌨️</span>Prototype</div>
+          <p class="pstep-desc">I build the core combat and movement mechanics myself until they're actually playable. Art and sound stay untouched until the fun is proven.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">03</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">🎨</span>Art, Sound &amp; UI</div>
+          <p class="pstep-desc">Characters, world, effects, and sound — I call every creative decision and polish it myself, down to each squad member's look and the boss encounter's staging.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">04</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">🧪</span>Playtesting &amp; Balancing</div>
+          <p class="pstep-desc">I run dozens, sometimes hundreds of rounds myself to tune difficulty and boss patterns. If it isn't fun, I tear it down and rebuild it.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">05</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">🌐</span>Korean/English Localization</div>
+          <p class="pstep-desc">Every game ships with <b>Korean and English</b> support by default, for players at home and abroad alike. No machine translation — every line of text is translated and polished by hand.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">06</div><div class="pstep-line"></div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">📦</span>Packaging — PC / Steam Build</div>
+          <p class="pstep-desc">The finished game is packaged into a Steam-ready build and submitted to the Steam store page. Mini Court shipped as an <b>Electron</b> build; Patch Squad is being prepared with its own dedicated build.</p>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep-rail"><div class="pstep-num">07</div></div>
+        <div class="pstep-body">
+          <div class="pstep-title"><span class="pico">🚀</span>Launch &amp; Live Updates</div>
+          <p class="pstep-desc">Launch isn't the finish line. I keep shipping updates based on Steam reviews and feedback. Patch Squad is targeting a January 13, 2027 launch.</p>
         </div>
       </div>
 
@@ -1385,6 +1464,9 @@
       </a>
       <a class="link-icon discord-link" href="https://discord.gg/RX9E9hNTt" target="_blank" rel="noopener" aria-label="Join Discord">
         <span aria-hidden="true">D</span><span class="link-icon-tip">Discord</span>
+      </a>
+      <a class="link-icon" href="https://www.instagram.com/soodalgames/" target="_blank" rel="noopener" aria-label="Soodal Games Instagram">
+        <span aria-hidden="true">I</span><span class="link-icon-tip">Instagram</span>
       </a>
       <a class="link-icon" href="https://open.kakao.com/me/soodalgames" target="_blank" rel="noopener" aria-label="KakaoTalk Profile">
         <span aria-hidden="true">K</span><span class="link-icon-tip">KakaoTalk</span>
@@ -1761,6 +1843,21 @@
       }
     });
   });
+
+  /* ---- PIPELINE PLATFORM TOGGLE (switch between Google Play / Steam process) ---- */
+  (function(){
+    const btns = document.querySelectorAll('.pipeline-filters button[data-platform]');
+    const views = document.querySelectorAll('.pipeline[data-platform-view]');
+    if (!btns.length || !views.length) return;
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        views.forEach(v => { v.hidden = v.dataset.platformView !== btn.dataset.platform; });
+      });
+    });
+  })();
 
   /* ---- CONFETTI BURST (one-shot, no infinite loop) ---- */
   function burstConfetti(x, y){
