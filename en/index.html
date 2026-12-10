@@ -715,6 +715,10 @@
 
   /* ---------- PIPELINE (개발 파이프라인) ---------- */
   .pipeline{ position:relative; display:flex; flex-direction:column; gap:0; }
+  /* 실제 버그: hidden 속성을 JS로 켜고 꺼도, 위의 .pipeline{display:flex}가
+     브라우저 기본 [hidden]{display:none} 규칙을 이겨버려서 두 플랫폼
+     목록이 동시에 쌓여 보였음 — 속성 선택자를 명시해서 우선순위를 확실히 함 */
+  .pipeline[hidden]{ display:none; }
   .pstep{ position:relative; display:flex; gap:22px; padding:0 0 34px 0; }
   .pstep:last-child{ padding-bottom:0; }
   .pstep-rail{ position:relative; flex:0 0 44px; display:flex; flex-direction:column; align-items:center; }
