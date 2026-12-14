@@ -1506,7 +1506,7 @@
         <span aria-hidden="true">K</span><span class="link-icon-tip">KakaoTalk</span>
       </a>
       <span class="email-copy-wrap">
-        <a class="link-icon" href="mailto:rokafhanmin@gmail.com" id="footerEmail" title="rokafhanmin@gmail.com — click to copy" aria-label="Email rokafhanmin@gmail.com, click to copy">
+        <a class="link-icon" href="mailto:soodalgames.official@gmail.com" id="footerEmail" title="soodalgames.official@gmail.com — click to copy" aria-label="Email soodalgames.official@gmail.com, click to copy">
           <span aria-hidden="true">E</span>
         </a>
         <span class="copy-feedback" id="emailCopyFeedback">Copied ✓</span>
@@ -1748,7 +1748,7 @@
     if (!link || !feedback) return;
     link.addEventListener('click', () => {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('rokafhanmin@gmail.com').catch(() => {});
+        navigator.clipboard.writeText('soodalgames.official@gmail.com').catch(() => {});
       }
       feedback.classList.add('show');
       setTimeout(() => feedback.classList.remove('show'), 1600);
@@ -2182,7 +2182,7 @@
       { kw:['alone','build this alone','solo','team','how many people'], a:'Yep, completely alone. No team, no separate engine license. Design, development, art, sound, QA, and marketing — all handled solo.' },
       { kw:['how long','development time','how long does it take','take to make'], a:'It\'s built around school, extracurriculars, and workouts — planning in whatever gaps I can find, then coding once it\'s past midnight.' },
       { kw:['language','engine','tech stack','how do you make','what stack'], a:'Each game is a single HTML/CSS/JS-based PWA, packaged as a TWA for Google Play. The Steam version is packaged with Electron.' },
-      { kw:['contact','email','reach you'], a:'You can reach out by email: rokafhanmin@gmail.com (click the email in the footer to copy it too).' },
+      { kw:['contact','email','reach you'], a:'You can reach out by email: soodalgames.official@gmail.com (click the email in the footer to copy it too).' },
       { kw:['github','source','code'], a:'The GitHub profile is at github.com/ChoeHanMin.' },
       { kw:['where','download','get the game','buy','install'], a:'You can jump straight to each game\'s Google Play / Steam link in the "Released Games" section above — or scan the QR code to install it on your phone 📲' },
       { kw:['personal site','personal website','choihanmin'], a:'The personal site is choihanmin.com. This site (Soodal Games) is just for the game-dev side of things.' },
@@ -2199,7 +2199,7 @@
         for(const k of item.kw){ if(nq.includes(k)) score++; }
         if(score > bestScore){ bestScore = score; best = item; }
       }
-      return best ? best.a : 'Sorry, I don\'t have a set answer for that one yet. Email rokafhanmin@gmail.com and Choi Hanmin will answer you directly!';
+      return best ? best.a : 'Sorry, I don\'t have a set answer for that one yet. Email soodalgames.official@gmail.com and Choi Hanmin will answer you directly!';
     }
 
     function addMsg(text, who){
@@ -2239,7 +2239,7 @@
   /* ---- FEEDBACK / BUG REPORT FORM ----
      No backend — uses formsubmit.co (free, no signup) to actually deliver
      email. Note: the very first submission triggers a one-time activation
-     email to rokafhanmin@gmail.com that must be clicked before delivery
+     email to soodalgames.official@gmail.com that must be clicked before delivery
      works reliably after that. */
   (function(){
     const form = document.getElementById('feedbackForm');
@@ -2261,7 +2261,7 @@
       submitBtn.textContent = 'Sending…';
       statusEl.textContent = '';
 
-      fetch('https://formsubmit.co/ajax/rokafhanmin@gmail.com', {
+      fetch('https://formsubmit.co/ajax/soodalgames.official@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
@@ -2280,7 +2280,7 @@
           form.reset();
         })
         .catch(() => {
-          statusEl.textContent = 'Something went wrong. Feel free to email rokafhanmin@gmail.com directly instead.';
+          statusEl.textContent = 'Something went wrong. Feel free to email soodalgames.official@gmail.com directly instead.';
           statusEl.classList.add('error');
         })
         .finally(() => {
